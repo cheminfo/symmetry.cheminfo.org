@@ -1,3 +1,5 @@
+import type { CrystalSystem } from 'react-cheminfo/crystal';
+
 /** The seven families a chemist sorts the point groups into, plus the two linear ones. */
 export type PointGroupFamily =
   | 'nonaxial'
@@ -11,16 +13,6 @@ export type PointGroupFamily =
   | 'cubic'
   | 'icosahedral'
   | 'linear';
-
-/** The seven crystal systems of the International Tables. */
-export type CrystalSystem =
-  | 'triclinic'
-  | 'monoclinic'
-  | 'orthorhombic'
-  | 'tetragonal'
-  | 'trigonal'
-  | 'hexagonal'
-  | 'cubic';
 
 /** One conjugacy class, as a character table prints its header. */
 export interface PointGroupClass {
@@ -74,3 +66,6 @@ export interface RawPointGroup {
   readonly crystalSystem?: CrystalSystem;
   readonly laueClass?: string;
 }
+
+/** The seven crystal systems of the International Tables. */
+export { type CrystalSystem } from 'react-cheminfo/crystal';

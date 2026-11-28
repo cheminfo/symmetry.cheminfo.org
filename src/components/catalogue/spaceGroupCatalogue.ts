@@ -9,6 +9,7 @@
  */
 
 import type { SpaceGroupSetting } from 'react-cheminfo/crystal';
+import { CRYSTAL_SYSTEMS } from 'react-cheminfo/crystal';
 
 import { count } from '../../seo/describe.ts';
 import { SPACE_GROUP_SETTINGS } from '../../symmetry/spaceGroups.ts';
@@ -20,17 +21,6 @@ import type {
   CatalogueFacetOption,
   CatalogueRow,
 } from './types.ts';
-
-/** The seven systems, in the order the International Tables number them. */
-const SYSTEMS = [
-  'triclinic',
-  'monoclinic',
-  'orthorhombic',
-  'tetragonal',
-  'trigonal',
-  'hexagonal',
-  'cubic',
-] as const;
 
 /**
  * The Bravais letters, in the order a symbol may open with.
@@ -60,7 +50,7 @@ export const SPACE_GROUP_CATALOGUE: CatalogueDescriptor = {
       id: 'system',
       label: 'System',
       allLabel: 'Every system',
-      options: occurring(SYSTEMS, 'system').map(systemOption),
+      options: occurring(CRYSTAL_SYSTEMS, 'system').map(systemOption),
     },
     {
       id: 'centring',

@@ -38,6 +38,8 @@ export default defineConfig({
       // `og:url`, card and sitemap entry starts where the site is served.
       origin: configuredSiteUrl(),
       operatingSystem: 'Any browser with WebGL2',
+      // The family's page for an address the site does not have, `404.html`.
+      notFound: true,
       description:
         'Symmetry in chemistry, hands on: assign a molecular point group, read its character table, build a crystal from any of the 230 space groups, and name the symmetry of a repeating pattern.',
       noscript: {

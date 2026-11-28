@@ -3,7 +3,7 @@ import type { CrystalViewHandle } from 'react-cheminfo/crystal3d';
 import type { Molecule3DCamera } from 'react-cheminfo/molecule3d';
 
 import { crystalFigureStates } from '../../figure/crystalFigure.ts';
-import { registerFigurePage } from '../../figure/figurePage.ts';
+import { SCREEN } from '../../figure/figurePage.ts';
 import { state, viewerSettings } from '../../state/index.ts';
 
 import { viewerSource } from './viewerSource.ts';
@@ -25,7 +25,7 @@ export function useCrystalFigure(
   useEffect(() => {
     if (handle === null || !shown) return;
     let camera: Molecule3DCamera | null = null;
-    return registerFigurePage({
+    return SCREEN.register({
       svg: async () => {
         await handle.whenDrawn();
         camera = await handle.readCamera();

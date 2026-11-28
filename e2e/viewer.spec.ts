@@ -20,8 +20,8 @@ import {
 import type { StandInHost } from 'react-cheminfo/host-testing';
 import {
   readClipboardHtml,
-  readStandInHostLog,
-  sendStandInHostRequest,
+  standInHostAnswer,
+  standInHostFigure,
   startStandInHost,
 } from 'react-cheminfo/host-testing';
 
@@ -138,7 +138,9 @@ test('a framed viewer hands back its crystal as a figure that opens again', asyn
       },
     ]),
   );
-  expect(await answerTo(reader, 'load-1')).toStrictEqual({
+  expect(
+    await standInHostAnswer(reader, 'load-1', { timeout: VIEWER_TIMEOUT }),
+  ).toStrictEqual({
     type: 'result',
     id: 'load-1',
     ok: true,
@@ -192,30 +194,11 @@ function cameraOf(value: unknown): number[] {
 }
 
 async function getFigure(page: Page, id: string): Promise<string> {
-  await page.evaluate(sendStandInHostRequest, {
-    type: 'get',
-    id,
-    keys: ['figure'],
+  const answer = await standInHostFigure(page, id, {
+    timeout: VIEWER_TIMEOUT,
   });
-  const answer = (await answerTo(page, id)) as {
-    ok: boolean;
-    items: Array<{ value: { svg: string } }>;
-  };
   expect(answer.ok).toBe(true);
-  return answer.items[0]?.value.svg ?? '';
-}
-
-async function answerTo(page: Page, id: string): Promise<unknown> {
-  const find = async () => {
-    const { results } = await page.evaluate(readStandInHostLog);
-    return results.find((message) => (message as { id?: string }).id === id);
-  };
-  await expect
-    .poll(async () => (await find()) !== undefined, {
-      timeout: VIEWER_TIMEOUT,
-    })
-    .toBe(true);
-  return find();
+  return answer.items?.[0]?.value.svg ?? '';
 }
 
 test('an empty viewer asks for a file, and offers the structures it ships', async ({

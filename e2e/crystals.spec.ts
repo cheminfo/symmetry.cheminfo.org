@@ -11,14 +11,13 @@
 
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-
 import {
   changedFraction,
-  distinctLevels,
-  waitForChange,
-  waitForPaint,
-  waitForStable,
-} from './canvasSignature.ts';
+  signatureLevels as distinctLevels,
+  waitForCanvasChange as waitForChange,
+  waitForCanvasPaint as waitForPaint,
+  waitForStableCanvas as waitForStable,
+} from 'react-cheminfo/playwright';
 
 // Playwright's stock thirty seconds is a page's own time; these run several at a
 // time against the one `npm run dev` behind them, where a page that renders in

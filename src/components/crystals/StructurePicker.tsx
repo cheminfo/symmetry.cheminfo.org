@@ -8,8 +8,11 @@
  */
 
 import type { ReactElement } from 'react';
-import { useEffect, useRef } from 'react';
-import { useListKeyboardNavigation } from 'react-cheminfo/ui';
+import { useRef } from 'react';
+import {
+  useListKeyboardNavigation,
+  useScrollToSelected,
+} from 'react-cheminfo/ui';
 import { MF } from 'react-mf';
 
 import { STRUCTURES } from '../../data/structures/index.ts';
@@ -44,11 +47,7 @@ export function StructurePicker(props: StructurePickerProps): ReactElement {
   });
 
   const listRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    listRef.current
-      ?.querySelector('[data-selected="true"]')
-      ?.scrollIntoView({ block: 'nearest' });
-  }, [selectedId]);
+  useScrollToSelected(listRef, selectedId);
 
   return (
     <div

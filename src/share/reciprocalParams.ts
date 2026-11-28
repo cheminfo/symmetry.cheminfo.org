@@ -8,7 +8,12 @@
  * `?a=20` is already a crystal. A picture somebody opened lives in no address.
  */
 
-import { EXAMPLE_PARAM, SPLIT_PARAM, splitParam } from 'react-cheminfo/core';
+import {
+  EXAMPLE_PARAM,
+  SPLIT2_PARAM,
+  SPLIT_PARAM,
+  splitParam,
+} from 'react-cheminfo/core';
 
 import type { LatticeSettings } from '../reciprocal/lattice.ts';
 import { formatRegion, parseRegion } from '../reciprocal/region.ts';
@@ -32,9 +37,6 @@ import {
 
 import type { ShareParamSet } from './params.ts';
 import { LATTICE_PARAMS, SHARE_PARAMS } from './params.ts';
-
-/** The second splitter of the row: the transform beside the rebuilt image. */
-export const SPLIT2_PARAM = `${SPLIT_PARAM}2`;
 
 const SPLIT = splitParam();
 

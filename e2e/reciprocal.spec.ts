@@ -10,6 +10,7 @@
 
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { shareDialog, sharedLink } from 'react-cheminfo/host-testing';
 
 test.describe.configure({ timeout: 60_000 });
 
@@ -255,8 +256,8 @@ test('the Share dialog hands out any example, whatever is on screen', async ({
   await page.goto('/reciprocal?example=slit');
   await page.getByRole('button', { name: 'Share' }).click();
 
-  const dialog = page.locator('.share-dialog');
-  const href = () => dialog.locator('.share-linkbar a').getAttribute('href');
+  const dialog = shareDialog(page);
+  const href = sharedLink(dialog);
   const opensOn = dialog.getByRole('radiogroup', { name: 'Opens on' });
   const example = opensOn.getByRole('combobox', { name: 'Example' });
 

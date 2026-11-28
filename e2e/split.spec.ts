@@ -7,8 +7,19 @@
  * URL and divides nothing would pass every unit test there is.
  */
 
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import {
+  copiedFrame,
+  shareDialog,
+  sharedLink,
+} from 'react-cheminfo/host-testing';
+import {
+  dragSplitBar,
+  rectOf,
+  splitBar,
+  splitShare,
+} from 'react-cheminfo/playwright';
 
 // The dialog hands the iframe snippet over through the clipboard, which is the
 // only place it is ever written.
@@ -31,6 +42,14 @@ const NARROW = { width: 800, height: 1000 };
  * WebGL context: the row is the same row, and nothing here waits on molstar.
  */
 const STEP = '/tutorial/plane-groups';
+
+const splitter = (page: Page) => splitBar(page);
+const dragSplitter = (page: Page, by: number) =>
+  dragSplitBar(page, splitBar(page), by);
+// The share of the two panes themselves, the bar between them left out.
+const shareOfRow = (page: Page) =>
+  splitShare(splitBar(page), { countBar: false });
+const box = rectOf;
 
 test('the row opens at the share the page chose, and the link stays plain', async ({
   page,
@@ -106,15 +125,12 @@ test('the share a splitter was left at is in the link the dialog hands out', asy
   expect(named).not.toBeNull();
 
   await page.getByRole('button', { name: 'Share' }).click();
-  const dialog = page.locator('.share-dialog');
-  const href = () => dialog.locator('.share-linkbar a').getAttribute('href');
+  const dialog = shareDialog(page);
+  const href = sharedLink(dialog);
 
   await expect.poll(href).toContain(`split=${named}`);
 
-  await dialog.getByRole('button', { name: 'Copy the iframe' }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    `split=${named}`,
-  );
+  expect(await copiedFrame(page, dialog)).toContain(`split=${named}`);
 });
 
 test('a narrow screen stacks the two and draws no splitter', async ({
@@ -204,44 +220,4 @@ async function overflowOf(page: Page, testId: string): Promise<number> {
   return page
     .getByTestId(testId)
     .evaluate((element) => element.scrollWidth - element.clientWidth);
-}
-
-/** The splitter: the bar react-science draws between the two panes. */
-function splitter(page: Page): Locator {
-  return page.locator(
-    'xpath=//*[@data-testid="split-start"]/../following-sibling::div[1]',
-  );
-}
-
-/**
- * Take the splitter and let it go somewhere else.
- * @param page - The page under test.
- * @param by - How far to drag it, in pixels; negative is left.
- */
-async function dragSplitter(page: Page, by: number): Promise<void> {
-  const bar = await box(splitter(page));
-  await page.mouse.move(bar.x + bar.width / 2, bar.y + bar.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(bar.x + bar.width / 2 + by, bar.y + bar.height / 2, {
-    steps: 12,
-  });
-  await page.mouse.up();
-}
-
-/**
- * The share of the row the prose actually takes, as drawn.
- * @param page - The page under test.
- * @returns The percentage, read off the two panes themselves.
- */
-async function shareOfRow(page: Page): Promise<number> {
-  const prose = await box(page.getByTestId('split-start'));
-  const stage = await box(page.getByTestId('split-end'));
-  return (prose.width / (prose.width + stage.width)) * 100;
-}
-
-async function box(locator: Locator) {
-  await expect(locator).toBeVisible();
-  const rect = await locator.boundingBox();
-  expect(rect).not.toBeNull();
-  return rect ?? { x: 0, y: 0, width: 0, height: 0 };
 }

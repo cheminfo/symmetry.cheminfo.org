@@ -15,11 +15,9 @@
 import { effect } from '@preact/signals-react';
 import { useSignals } from '@preact/signals-react/runtime';
 import type { ReactElement } from 'react';
-import { useEffect } from 'react';
 import { BUILD_INFO } from 'react-cheminfo/build-info';
-import { startDocumentMeta } from 'react-cheminfo/core';
 import { useHostConnection } from 'react-cheminfo/host';
-import { SiteShell, useOpensOnShare } from 'react-cheminfo/ui';
+import { SiteShell, useOpensOnShare, useRouteSync } from 'react-cheminfo/ui';
 
 import { ABOUT } from './about.ts';
 import { SymmetryGlossary } from './components/tutorial/SymmetryGlossary.tsx';
@@ -69,7 +67,24 @@ export function App(): ReactElement {
   useSignals();
   const activeTab = state.view.activeTab.value;
 
-  useRouteSync();
+  useRouteSync({
+    read: readRoute,
+    subscribe: subscribeToRoute,
+    write: writeRoute,
+    apply: applyRoute,
+    current: currentRoute,
+    effect,
+    // Read off the page rather than off the build: the origin is whichever
+    // host answered and the mount is the one stamped into the page, so a
+    // deployment under `/symmetry` describes itself instead of claiming an
+    // address it does not serve.
+    meta: {
+      site: 'symmetry',
+      routes: PAGE_ROUTES,
+      url: () => formatRoute(currentRoute()),
+      origin: absoluteUrl('/'),
+    },
+  });
   // The reciprocal-space workbench comes with examples, and a link can open on
   // any of them, whatever is on screen.
   const opensOn = useOpensOnShare({
@@ -174,41 +189,4 @@ function PageBody(props: { tab: TabId }): ReactElement {
   if (tab === 'cheatsheet') return <Cheatsheet />;
   if (isCatalogueTab(tab)) return <Catalogue tab={tab} />;
   return <Molecules />;
-}
-
-/**
- * Two-way binding between the address and the view state.
- *
- * The signal `effect` is created *after* the initial route has been applied, so
- * it runs with the state the address just set and can never overwrite a deep
- * link with the defaults it captured a render earlier — the classic bug of a
- * `useEffect` whose dependencies are one render behind the signals.
- */
-function useRouteSync(): void {
-  useEffect(() => {
-    function follow(): void {
-      applyRoute(readRoute());
-    }
-    follow();
-    const stopFollowing = subscribeToRoute(follow);
-    const stopWriting = effect(() => {
-      writeRoute(currentRoute());
-    });
-    const stopTitling = startDocumentMeta({
-      site: 'symmetry',
-      routes: PAGE_ROUTES,
-      url: () => formatRoute(currentRoute()),
-      // Read off the page rather than off the build: the origin is whichever
-      // host answered and the mount is the one stamped into the page, so a
-      // deployment under `/symmetry` describes itself instead of claiming an
-      // address it does not serve.
-      origin: absoluteUrl('/'),
-      follow: effect,
-    });
-    return () => {
-      stopFollowing();
-      stopWriting();
-      stopTitling();
-    };
-  }, []);
 }

@@ -9,56 +9,28 @@
  * camera.
  */
 
-import type {
-  HostOutputs,
-  LoadedInput,
-  ToolInterface,
-} from 'react-cheminfo/host';
-import { FIGURE_INPUT, loadedFigureStates } from 'react-cheminfo/host';
+import { figureTool } from 'react-cheminfo/host';
 
 import { openViewerFigure } from './components/cif/viewerSource.ts';
 import { readCrystalFigure } from './figure/crystalFigure.ts';
-import { pageFigureSvg } from './figure/figurePage.ts';
+import { SCREEN } from './figure/figurePage.ts';
 
 /** What every picture the site hands back carries, so it opens again. */
-export { pageFigureStates as toolFigureStates } from './figure/figurePage.ts';
-
-/** The site, as `hello` announces it. */
-export const TOOL: ToolInterface = {
-  name: 'symmetry',
-  inputs: [FIGURE_INPUT],
-  outputs: [{ key: 'figure', kind: 'image.svg' }],
-};
-
-/** What the site hands back: the figure, rendered the moment a host asks. */
-export const TOOL_OUTPUTS: HostOutputs = {
-  read: () => [],
-  subscribe: () => stopListening,
-  render: {
-    figure: async () => {
-      const svg = await pageFigureSvg();
-      return svg === undefined
-        ? undefined
-        : { key: 'figure', kind: 'image.svg', value: { svg } };
-    },
-  },
-};
+export const toolFigureStates = SCREEN.states;
 
 /**
- * Take a document a host sends: one of the site's figures opens on the viewer
- * as it was drawn; a document without one changes nothing.
- * @param inputs - What the host's document gave the inputs.
- * @throws {Error} When the figure carries no crystal this version reads:
- * nothing changes then.
+ * The site as `hello` announces it, what it hands back — the figure, rendered
+ * the moment a host asks — and how a document a host sends is taken: one of
+ * the site's figures opens on the viewer as it was drawn, a document without
+ * one changes nothing, and a figure carrying no crystal this version reads
+ * changes nothing either.
  */
-export async function loadFromHost(
-  inputs: readonly LoadedInput[],
-): Promise<void> {
-  const carried = await loadedFigureStates(inputs, TOOL.name);
-  if (carried === undefined) return;
-  openViewerFigure(readCrystalFigure(carried));
-}
-
-function stopListening(): void {
-  // Nothing is ever sent unasked: the figure is made when a host asks.
-}
+export const {
+  tool: TOOL,
+  outputs: TOOL_OUTPUTS,
+  load: loadFromHost,
+} = figureTool({
+  name: 'symmetry',
+  figure: SCREEN.svg,
+  open: (states) => openViewerFigure(readCrystalFigure(states)),
+});

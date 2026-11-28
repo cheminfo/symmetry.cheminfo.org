@@ -9,6 +9,11 @@
  */
 
 import { expect, test } from '@playwright/test';
+import {
+  copiedFrame,
+  shareDialog,
+  sharedLink,
+} from 'react-cheminfo/host-testing';
 
 // The dialog hands the iframe snippet over through the clipboard, which is the
 // only place it is ever written.
@@ -84,17 +89,15 @@ test('the dialog writes a link and an iframe, and the link reopens the page', as
   await page.goto('/plane?planeGroup=p4g&tiles=3');
   await page.getByRole('button', { name: 'Share' }).click();
 
-  const dialog = page.locator('.share-dialog');
+  const dialog = shareDialog(page);
   // Neither the address nor the frame markup is printed: the link is where
   // "Open in a new tab" leads, and the markup only reaches the clipboard.
-  const link = dialog.locator('.share-linkbar a');
-  const href = () => link.getAttribute('href');
+  const href = sharedLink(dialog);
 
   // The address bar contributes the tool's settings, the dialog the rest.
   await expect.poll(href).toMatch(/\/plane\?planeGroup=p4g&tiles=3$/);
 
-  await dialog.getByRole('button', { name: 'Copy the iframe' }).click();
-  const frame = await page.evaluate(() => navigator.clipboard.readText());
+  const frame = await copiedFrame(page, dialog);
 
   expect(frame).toMatch(/^<iframe src="http.+\/plane\?planeGroup=p4g/);
   expect(frame).toMatch(/height="640"/);

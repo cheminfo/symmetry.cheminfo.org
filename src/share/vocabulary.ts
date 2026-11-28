@@ -6,7 +6,7 @@
  */
 
 import type { ShareConfig, ShareVocabulary } from 'react-cheminfo/core';
-import { formatQueryString, parseShareConfig } from 'react-cheminfo/core';
+import { parseShareConfig } from 'react-cheminfo/core';
 
 import type { TabId } from '../state/tabs.ts';
 
@@ -68,8 +68,5 @@ const DIALOG_PARAMS = Object.fromEntries(
 export function readShareConfig(
   query: Readonly<Record<string, string>>,
 ): ShareConfig<ShareParams> {
-  return parseShareConfig(
-    formatQueryString(query, { keepEmptyValues: true }),
-    SITE_VOCABULARY,
-  );
+  return parseShareConfig(query, SITE_VOCABULARY);
 }

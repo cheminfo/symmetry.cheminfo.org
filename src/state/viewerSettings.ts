@@ -7,34 +7,19 @@
 
 import { batch, effect, signal, untracked } from '@preact/signals-react';
 import { persistSignalBucket } from 'react-cheminfo/core';
-import type {
-  Molecule3DSettings,
-  RepresentationId,
-  SurfaceColoringId,
-} from 'react-cheminfo/molecule3d';
+import type { Molecule3DSettings } from 'react-cheminfo/molecule3d';
 import {
-  DEFAULT_MOLECULE_3D_SETTINGS,
+  molecule3DSettingSignals,
   readMolecule3DSettings,
   writeMolecule3DSettings,
 } from 'react-cheminfo/molecule3d';
-
-const defaults = DEFAULT_MOLECULE_3D_SETTINGS;
 
 /** The settings, one signal each. */
 export const viewer = persistSignalBucket({
   key: 'symmetry:viewer',
   version: 1,
   effect,
-  bucket: {
-    representation: signal<RepresentationId>(defaults.representation),
-    sizeFactor: signal(defaults.sizeFactor),
-    bondSizeFactor: signal(defaults.bondSizeFactor),
-    showSurface: signal(defaults.showSurface),
-    surfaceAlpha: signal(defaults.surfaceAlpha),
-    probeRadius: signal(defaults.probeRadius),
-    surfaceColoring: signal<SurfaceColoringId>(defaults.surfaceColoring),
-    surfaceColor: signal(defaults.surfaceColor),
-  },
+  bucket: molecule3DSettingSignals(signal),
 });
 
 /**

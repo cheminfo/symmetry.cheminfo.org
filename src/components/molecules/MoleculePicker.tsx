@@ -9,8 +9,11 @@
 
 import { InputGroup } from '@blueprintjs/core';
 import type { ReactElement } from 'react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useListKeyboardNavigation } from 'react-cheminfo/ui';
+import { useMemo, useRef, useState } from 'react';
+import {
+  useListKeyboardNavigation,
+  useScrollToSelected,
+} from 'react-cheminfo/ui';
 import { MF } from 'react-mf';
 
 import type { MoleculeEntry } from '../../data/molecules.ts';
@@ -53,11 +56,7 @@ export function MoleculePicker(props: MoleculePickerProps): ReactElement {
   });
 
   const listRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    listRef.current
-      ?.querySelector('[data-selected="true"]')
-      ?.scrollIntoView({ block: 'nearest' });
-  }, [selectedId, query]);
+  useScrollToSelected(listRef, `${selectedId}\u0000${query}`);
 
   return (
     <div className="mol-panel">

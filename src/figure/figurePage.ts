@@ -6,49 +6,14 @@
  */
 
 import { signal } from '@preact/signals-react';
-import type { FigureStates } from 'react-cheminfo/core';
+import { createScreenFigure } from 'react-cheminfo/host';
 import type { Molecule3DCamera } from 'react-cheminfo/molecule3d';
 
-/** How the page on screen gives its figure. */
-export interface FigurePage {
-  /** The figure, as an SVG document holding the picture of the view. */
-  readonly svg: () => Promise<string | undefined>;
-  /** What the picture taken last carries, or `undefined` while there is none. */
-  readonly states: () => FigureStates | undefined;
-}
-
-let page: FigurePage | null = null;
+/** The figure of the page on screen: the viewer registers how it is taken. */
+export const SCREEN = createScreenFigure();
 
 /**
  * The camera of the figure a host handed back last, for the page to put back
  * when it draws that figure's crystal.
  */
 export const figureCamera = signal<Molecule3DCamera | null>(null);
-
-/**
- * Say how the page on screen gives its figure.
- * @param next - The page.
- * @returns Forget it, once the page is gone.
- */
-export function registerFigurePage(next: FigurePage): () => void {
-  page = next;
-  return () => {
-    if (page === next) page = null;
-  };
-}
-
-/**
- * The figure of the page on screen.
- * @returns The SVG, or `undefined` when no crystal is on screen.
- */
-export function pageFigureSvg(): Promise<string | undefined> {
-  return page?.svg() ?? Promise.resolve(undefined);
-}
-
-/**
- * What a figure of the page on screen carries.
- * @returns The state, or `undefined` when there is nothing to carry.
- */
-export function pageFigureStates(): FigureStates | undefined {
-  return page?.states();
-}

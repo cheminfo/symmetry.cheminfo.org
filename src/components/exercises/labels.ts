@@ -6,6 +6,8 @@
  * the wording is the same in the form, in the list and on the solution line.
  */
 
+import { CRYSTAL_SYSTEMS } from 'react-cheminfo/crystal';
+
 import type {
   CountableQuantity,
   ExerciseKind,
@@ -84,15 +86,5 @@ export function fieldInput(field: SpaceGroupField): FieldInput {
     // no default
   }
 }
-
-const CRYSTAL_SYSTEMS: readonly string[] = [
-  'triclinic',
-  'monoclinic',
-  'orthorhombic',
-  'tetragonal',
-  'trigonal',
-  'hexagonal',
-  'cubic',
-];
 
 const CENTRING_LETTERS: readonly string[] = ['P', 'A', 'B', 'C', 'I', 'F', 'R'];

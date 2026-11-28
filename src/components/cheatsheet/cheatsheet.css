@@ -3,29 +3,10 @@
  *
  * Two audiences, one page: on screen the sheet carries a heading, a legend and
  * a print button; on paper it carries none of them and three flowing columns,
- * which is what puts eleven blocks on two sides at most.
+ * which is what puts eleven blocks on two sides at most. The heading, the
+ * legend and the line that exists only on paper are the family's, in
+ * react-cheminfo's chrome.css.
  */
-
-.sheet-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  gap: 12px;
-}
-
-.sheet-head h1 {
-  margin: 0;
-  font-size: 1.25rem;
-}
-
-.sheet-lead {
-  max-width: 62ch;
-  margin: 2px 0 0;
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}
 
 .sheet-actions {
   display: flex;
@@ -33,45 +14,11 @@
   gap: 12px;
 }
 
-.sheet-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  gap: 10px;
-}
-
-.sheet-legend__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.sheet-legend__swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-}
-
-/* The line that exists only on paper: it says whose sheet this is and what the
-   three heading colours mean, which the legend on screen says instead. */
-.sheet-print-line {
-  display: none;
-}
-
 @page {
   margin: 10mm;
 }
 
 @media print {
-  .sheet-print-line {
-    display: block;
-    margin: 0 0 6px;
-    color: var(--text-muted);
-    font-size: 10px;
-  }
-
   /*
    * Three rules, each measured against the printed PDF rather than guessed.
    * Without them the sheet comes off the printer as seven sides.

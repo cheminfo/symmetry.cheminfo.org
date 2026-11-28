@@ -16,6 +16,7 @@ import {
   numberParam,
   stringParam,
 } from 'react-cheminfo/core';
+import { crystalViewParams } from 'react-cheminfo/crystal3d';
 
 import {
   CONTRAST_RANGE,
@@ -40,14 +41,15 @@ import {
   DEFAULT_PHASE_FROM,
   MASK_RADIUS_RANGE,
 } from '../state/reciprocal.ts';
-import {
-  DEFAULT_PLANE_GROUP,
-  VIEWER_BONDS,
-  VIEWER_PACKINGS,
-} from '../state/view.ts';
+import { DEFAULT_PLANE_GROUP } from '../state/view.ts';
 
 /** The longest id a link may name, in characters. */
 const MAX_ID_LENGTH = 64;
+
+/** How the viewer draws a crystal, as the family's crystal viewers write it. */
+const CRYSTAL_VIEW = crystalViewParams({
+  cells: { minimum: SUPERCELL_RANGE.minimum, maximum: SUPERCELL_RANGE.maximum },
+});
 
 /** Every setting a link can pin, keyed by the name it takes in the query. */
 export const SHARE_PARAMS = {
@@ -85,9 +87,9 @@ export const SHARE_PARAMS = {
    */
   cif: stringParam({ maxLength: 2048 }),
   /** Whether the viewer draws whole molecules or the atoms its cell cuts. */
-  packing: enumParam(VIEWER_PACKINGS, 'molecules'),
+  packing: CRYSTAL_VIEW.packing,
   /** Which bonds the viewer draws: `all`, `noMetal` or `none`. */
-  bonds: enumParam(VIEWER_BONDS, 'all'),
+  bonds: CRYSTAL_VIEW.bonds,
   /** Which wallpaper or frieze group the plane workbench is drawing. */
   planeGroup: stringParam({ default: DEFAULT_PLANE_GROUP, maxLength: 12 }),
   /** Which motif it repeats. */

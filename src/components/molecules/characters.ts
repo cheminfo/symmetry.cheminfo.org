@@ -6,6 +6,8 @@
  * decimals is what a textbook prints and is enough to recognise 0.618 as φ − 1.
  */
 
+import { typesetMinus } from 'react-cheminfo/core';
+
 /** A symbol split for typesetting: `B1g` is B, then 1g below. */
 export interface SymbolParts {
   /** `A`, `B`, `E`, `T`, `G`, `H`. */
@@ -41,10 +43,10 @@ const CARRIES_A_POWER = /[a-z)]/i;
 export function formatCharacter(value: number): string {
   const whole = Math.round(value);
   if (Math.abs(value - whole) < WHOLE) {
-    return minus(String(whole === 0 ? 0 : whole));
+    return typesetMinus(String(whole === 0 ? 0 : whole));
   }
   const rounded = value.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
-  return minus(rounded);
+  return typesetMinus(rounded);
 }
 
 /**
@@ -96,9 +98,4 @@ export function symbolParts(symbol: string): SymbolParts {
     subscript += character;
   }
   return { letter, subscript, primes };
-}
-
-/** A leading hyphen becomes the minus sign a table is set with. */
-function minus(text: string): string {
-  return text.startsWith('-') ? `−${text.slice(1)}` : text;
 }

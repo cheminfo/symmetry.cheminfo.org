@@ -16,6 +16,7 @@
  */
 
 import type { PageContent, RouteMeta } from 'react-cheminfo/core';
+import { routeItem } from 'react-cheminfo/core';
 
 import { pointGroupBySlug } from '../data/pointGroups.ts';
 
@@ -73,13 +74,13 @@ export function pageContent(route: RouteMeta): PageContent {
   const authored = PAGES[route.path];
   if (authored !== undefined) return authored;
 
-  const slug = idUnder('/point-groups/', route.path);
+  const slug = routeItem('/point-groups/', route.path);
   if (slug !== undefined) {
     const group = pointGroupBySlug(slug);
     if (group !== undefined) return pointGroupContent(group);
   }
 
-  const number = idUnder('/space-groups/', route.path);
+  const number = routeItem('/space-groups/', route.path);
   if (number !== undefined && /^\d+$/.test(number)) {
     return spaceGroupContent(Number(number));
   }
@@ -96,11 +97,4 @@ export function pageContent(route: RouteMeta): PageContent {
  */
 function fromRoute(route: RouteMeta): PageContent {
   return { heading: route.title, paragraphs: [route.description] };
-}
-
-/** The single segment under a section, or `undefined` for anything else. */
-function idUnder(section: string, path: string): string | undefined {
-  if (!path.startsWith(section)) return undefined;
-  const rest = path.slice(section.length);
-  return rest === '' || rest.includes('/') ? undefined : rest;
 }
