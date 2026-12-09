@@ -1,3 +1,4 @@
+import { greatestCommonDivisor } from 'react-cheminfo/core';
 import type { Mat3, Vec3 } from 'react-cheminfo/crystal3d';
 import {
   IDENTITY_MATRIX,
@@ -9,8 +10,6 @@ import {
   scaleMatrix,
   vectorNorm,
 } from 'react-cheminfo/crystal3d';
-
-import { greatestCommonDivisor } from '../core/integerMatrix.ts';
 
 /** What a 3×3 orthogonal matrix turns out to be. */
 export interface MatrixGeometry {

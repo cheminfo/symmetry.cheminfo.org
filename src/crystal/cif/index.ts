@@ -1,4 +1,4 @@
-export { formatCifNumber, formatNumber, parseCifNumber } from './number.ts';
+export { formatNumber } from './number.ts';
 export { readCif } from './read.ts';
 export type {
   CifNumber,

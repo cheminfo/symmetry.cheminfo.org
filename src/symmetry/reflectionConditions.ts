@@ -1,9 +1,7 @@
+import { greatestCommonDivisor } from 'react-cheminfo/core';
+
 import type { CrystalOperation } from './core/index.ts';
-import {
-  greatestCommonDivisor,
-  symmetryElement,
-  wrapTwelfths,
-} from './core/index.ts';
+import { symmetryElement, wrapTwelfths } from './core/index.ts';
 import type { ReflectionClass } from './reflectionClasses.ts';
 import { reflectionClassOf } from './reflectionClasses.ts';
 

@@ -7,6 +7,7 @@
  * enough that a rod through the origin reaches past the box.
  */
 
+import { fractionalToCartesian } from 'react-cheminfo/crystal';
 import type {
   CrystalScene,
   Point3,
@@ -17,7 +18,6 @@ import type {
 import type { Lattice, UnitCell } from '../../symmetry/core/index.ts';
 import {
   createLattice,
-  fractionalToCartesian,
   orbit,
   symmetryElements,
 } from '../../symmetry/core/index.ts';

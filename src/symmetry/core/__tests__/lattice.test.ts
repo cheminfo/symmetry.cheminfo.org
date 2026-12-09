@@ -1,34 +1,21 @@
+import {
+  cartesianMatrix,
+  cartesianToFractional,
+  fractionalToCartesian,
+} from 'react-cheminfo/crystal';
 import { expect, test } from 'vitest';
 
 import { fractionalDistance, minimumImageDistance } from '../distance.ts';
 import {
-  cartesianMatrix,
-  cartesianToFractional,
-  cellVolume,
   createLattice,
   dSpacing,
-  fractionalToCartesian,
   metricTensor,
   reciprocalCell,
 } from '../lattice.ts';
 
 const CUBIC = { a: 4, b: 4, c: 4, alpha: 90, beta: 90, gamma: 90 };
 const HEXAGONAL = { a: 3, b: 3, c: 5, alpha: 90, beta: 90, gamma: 120 };
-const MONOCLINIC = { a: 5, b: 6, c: 7, alpha: 90, beta: 100, gamma: 90 };
 const TRICLINIC = { a: 5.1, b: 6.2, c: 7.3, alpha: 80, beta: 85, gamma: 95 };
-
-test('the volume of a cell whose answer is obvious', () => {
-  expect(cellVolume(CUBIC)).toBeCloseTo(64, 12);
-  // a·b·c·sin γ for a monoclinic cell, and a²·c·sin 120° for a hexagonal one.
-  expect(cellVolume(MONOCLINIC)).toBeCloseTo(206.8096281325637, 10);
-  expect(cellVolume(HEXAGONAL)).toBeCloseTo(38.97114317029975, 10);
-});
-
-test('no cell has these angles', () => {
-  expect(() =>
-    cellVolume({ a: 5, b: 5, c: 5, alpha: 20, beta: 20, gamma: 150 }),
-  ).toThrow(/no cell has the angles/);
-});
 
 test('the metric tensor of a cubic cell is its edge squared on the diagonal', () => {
   const metric = metricTensor(CUBIC);

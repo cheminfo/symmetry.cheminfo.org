@@ -1,10 +1,10 @@
+import { greatestCommonDivisor } from 'react-cheminfo/core';
 import { expect, test } from 'vitest';
 
 import { symmetryElement } from '../elements.ts';
 import { formatOperation } from '../formatOperation.ts';
 import { parseOperation } from '../index.ts';
 import {
-  greatestCommonDivisor,
   identityMatrix,
   matricesEqual,
   matrixAdjugate,

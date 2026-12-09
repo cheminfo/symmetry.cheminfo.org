@@ -1,9 +1,9 @@
+import { greatestCommonDivisor } from 'react-cheminfo/core';
 import type { Dimension, IntegerMatrix } from 'react-cheminfo/crystal';
 import { TWELFTHS_PER_CELL } from 'react-cheminfo/crystal';
 
 import type { SymmetryElementKind } from './elementSymbol.ts';
 import {
-  greatestCommonDivisor,
   identityMatrix,
   matrixAdjugate,
   matrixDeterminant,

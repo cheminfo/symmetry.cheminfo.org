@@ -22,7 +22,6 @@ export {
   formatTranslation,
 } from './formatOperation.ts';
 export {
-  greatestCommonDivisor,
   identityMatrix,
   matricesEqual,
   matrixAdjugate,
@@ -37,12 +36,8 @@ export {
 export { fractionalDistance, minimumImageDistance } from './distance.ts';
 export type { Lattice, UnitCell } from './lattice.ts';
 export {
-  cartesianMatrix,
-  cartesianToFractional,
-  cellVolume,
   createLattice,
   dSpacing,
-  fractionalToCartesian,
   metricTensor,
   quadraticForm,
   reciprocalCell,

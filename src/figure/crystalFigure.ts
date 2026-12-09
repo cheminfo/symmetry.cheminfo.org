@@ -10,6 +10,7 @@
  */
 
 import type { FigureStates } from 'react-cheminfo/core';
+import { isRecord } from 'react-cheminfo/core';
 import type {
   Molecule3DCamera,
   Molecule3DSettings,
@@ -149,8 +150,4 @@ function readView(part: FigureStates['view']): CrystalFigureView {
     display: normalizeMolecule3DSettings(isRecord(display) ? display : {}),
     camera: typeof camera === 'string' ? parseMolecule3DCamera(camera) : null,
   };
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

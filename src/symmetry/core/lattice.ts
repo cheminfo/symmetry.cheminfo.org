@@ -1,4 +1,5 @@
 import { Matrix, inverse } from 'ml-matrix';
+import { cartesianMatrix, cellVolume } from 'react-cheminfo/crystal';
 
 /** The six parameters of a unit cell: three edges in Å, three angles in degrees. */
 export interface UnitCell {
@@ -67,61 +68,6 @@ export function metricTensor(cell: UnitCell): number[][] {
   ];
 }
 
-/**
- * The cell volume in Å³, from the closed form; it equals `sqrt(det G)`.
- *
- * @throws When the three angles describe no cell that exists. A CIF can carry
- *   such a triple, and without this the volume is `NaN` and every coordinate
- *   downstream of it silently becomes one too.
- */
-export function cellVolume(cell: UnitCell): number {
-  const cosAlpha = Math.cos(toRadians(cell.alpha));
-  const cosBeta = Math.cos(toRadians(cell.beta));
-  const cosGamma = Math.cos(toRadians(cell.gamma));
-  const factor =
-    1 -
-    cosAlpha * cosAlpha -
-    cosBeta * cosBeta -
-    cosGamma * cosGamma +
-    2 * cosAlpha * cosBeta * cosGamma;
-  if (factor <= 0) {
-    throw new RangeError(
-      `no cell has the angles ${cell.alpha}, ${cell.beta}, ${cell.gamma} degrees`,
-    );
-  }
-  return cell.a * cell.b * cell.c * Math.sqrt(factor);
-}
-
-/** M, whose columns are the Cartesian components of a, b and c. `G = Mᵀ M`. */
-export function cartesianMatrix(cell: UnitCell): number[][] {
-  const { a, b, c, alpha, beta, gamma } = cell;
-  const cosAlpha = Math.cos(toRadians(alpha));
-  const cosBeta = Math.cos(toRadians(beta));
-  const cosGamma = Math.cos(toRadians(gamma));
-  const sinGamma = Math.sin(toRadians(gamma));
-  return [
-    [a, b * cosGamma, c * cosBeta],
-    [0, b * sinGamma, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma],
-    [0, 0, cellVolume(cell) / (a * b * sinGamma)],
-  ];
-}
-
-/** The Cartesian coordinates, in Å, of a fractional point. */
-export function fractionalToCartesian(
-  lattice: Lattice,
-  point: readonly number[],
-): number[] {
-  return applyMatrix(lattice.cartesian, point);
-}
-
-/** The fractional coordinates of a Cartesian point given in Å. */
-export function cartesianToFractional(
-  lattice: Lattice,
-  point: readonly number[],
-): number[] {
-  return applyMatrix(lattice.fractional, point);
-}
-
 /** The interplanar spacing d(hkl) in Å. */
 export function dSpacing(
   lattice: Lattice,
@@ -171,19 +117,6 @@ export function quadraticForm(
     }
   }
   return sum;
-}
-
-function applyMatrix(matrix: number[][], point: readonly number[]): number[] {
-  const image = new Array<number>(matrix.length).fill(0);
-  for (let i = 0; i < matrix.length; i++) {
-    const row = matrix[i];
-    let sum = 0;
-    for (let j = 0; j < matrix.length; j++) {
-      sum += (row?.[j] ?? 0) * (point[j] ?? 0);
-    }
-    image[i] = sum;
-  }
-  return image;
 }
 
 function toRadians(degrees: number): number {

@@ -1,7 +1,7 @@
 import { parseCifBlocks } from 'cif-to-json';
 import { elementBySymbol } from 'react-cheminfo/core';
+import { parseCifNumber } from 'react-cheminfo/crystal';
 
-import { parseCifNumber } from './number.ts';
 import type { CifIndex, CifRowIndex } from './tags.ts';
 import {
   HALL_TAGS,

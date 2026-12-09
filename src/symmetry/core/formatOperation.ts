@@ -1,7 +1,7 @@
+import { greatestCommonDivisor } from 'react-cheminfo/core';
 import type { CrystalOperation, Dimension } from 'react-cheminfo/crystal';
 import { TWELFTHS_PER_CELL } from 'react-cheminfo/crystal';
 
-import { greatestCommonDivisor } from './integerMatrix.ts';
 import { AXIS_NAMES } from './twelfths.ts';
 
 /**

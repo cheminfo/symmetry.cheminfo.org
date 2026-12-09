@@ -1,3 +1,4 @@
+import { greatestCommonDivisor } from 'react-cheminfo/core';
 import type { IntegerMatrix } from 'react-cheminfo/crystal';
 
 /**
@@ -174,18 +175,6 @@ export function matrixPowerSum(
     power = multiplyMatrices(power, matrix);
   }
   return sum;
-}
-
-/** The greatest common divisor of two integers, always positive. */
-export function greatestCommonDivisor(a: number, b: number): number {
-  let left = Math.abs(a);
-  let right = Math.abs(b);
-  while (right !== 0) {
-    const remainder = left % right;
-    left = right;
-    right = remainder;
-  }
-  return left;
 }
 
 /**

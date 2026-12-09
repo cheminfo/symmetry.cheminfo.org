@@ -10,11 +10,11 @@
 
 import { Button } from '@blueprintjs/core';
 import type { ReactElement, ReactNode } from 'react';
+import { renderMf } from 'react-cheminfo/formula';
 import { GlossaryProvider, InlineText } from 'react-cheminfo/ui';
 
 import { GLOSSARY } from '../../data/glossary/index.ts';
 import type { SymmetryExample } from '../../data/glossary/types.ts';
-import { renderMf } from '../shared/prose.tsx';
 
 import { openObject } from './stepState.ts';
 

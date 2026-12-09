@@ -15,6 +15,7 @@
  */
 
 import type { SpaceGroupSetting } from 'react-cheminfo/crystal';
+import { fractionalToCartesian } from 'react-cheminfo/crystal';
 import type { ViewerAtom } from 'react-cheminfo/crystal3d';
 import { supercellAtoms } from 'react-cheminfo/crystal3d';
 
@@ -34,7 +35,6 @@ import {
   createLattice,
   elementKey,
   elementPoint,
-  fractionalToCartesian,
   symmetryElements,
 } from '../../symmetry/core/index.ts';
 import { spaceGroupOperations } from '../../symmetry/spaceGroups.ts';
