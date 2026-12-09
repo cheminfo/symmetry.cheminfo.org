@@ -61,7 +61,7 @@
 }
 
 .xtl-library__item[aria-selected='true'] {
-  background: color-mix(in oklab, var(--accent) 12%, white);
+  background: var(--accent-wash);
   color: var(--accent);
   font-weight: 600;
 }

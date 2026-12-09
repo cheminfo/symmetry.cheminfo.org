@@ -90,7 +90,7 @@
   padding: 0.35rem 0.75rem;
   border: 1px solid color-mix(in oklab, var(--accent) 30%, white);
   border-radius: 8px;
-  background: color-mix(in oklab, var(--accent) 12%, white);
+  background: var(--accent-wash);
   color: var(--accent);
   font-size: 0.875rem;
   font-weight: 600;

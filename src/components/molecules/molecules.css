@@ -71,7 +71,7 @@
 
 .mol-library__item[aria-selected='true'],
 .mol-library__item[aria-selected='true']:hover {
-  background: color-mix(in oklab, var(--accent) 12%, white);
+  background: var(--accent-wash);
   color: var(--accent);
   font-weight: 600;
 }
@@ -145,7 +145,7 @@
 .mol-operation[aria-pressed='true'],
 .mol-operation[aria-pressed='true']:hover {
   border-color: color-mix(in oklab, var(--accent) 30%, white);
-  background: color-mix(in oklab, var(--accent) 12%, white);
+  background: var(--accent-wash);
   color: var(--accent);
 }
 
