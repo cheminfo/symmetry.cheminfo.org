@@ -1,10 +1,9 @@
+import { inventoryOfAtoms, pointGroupById } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
-import { inventoryOfAtoms } from '../../symmetry/detect.ts';
 import { walkFlowchart } from '../../symmetry/flowchart.ts';
 import { ASSIGNMENT_FLOW, FLOW_START, flowQuestion } from '../flowchart.ts';
 import { MOLECULES } from '../molecules.ts';
-import { pointGroupById } from '../pointGroups.ts';
 
 test('the tree has eighteen questions, each reachable and each answerable', () => {
   expect(ASSIGNMENT_FLOW).toHaveLength(18);

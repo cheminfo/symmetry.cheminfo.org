@@ -5,6 +5,10 @@
  * in `shell.test.tsx` beside it.
  */
 
+import {
+  operationDisplayNames,
+  operationsOf,
+} from 'react-cheminfo/point-groups';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 
@@ -16,8 +20,6 @@ import {
   wallpaperById,
   wallpaperOperations,
 } from '../../../symmetry/planeGroups.ts';
-import { operationDisplayNames } from '../../../symmetry/point/naming.ts';
-import { operationsOf } from '../../../symmetry/pointGroups.ts';
 import { analyseMolecule } from '../../molecules/assignment.ts';
 import { CharacterTable, NoCharacterTable } from '../../molecules/index.ts';
 import { resolveMolecule } from '../../molecules/library.ts';

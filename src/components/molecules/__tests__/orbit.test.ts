@@ -1,7 +1,7 @@
+import { operationsOf } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
 import { MOLECULES, moleculeById } from '../../../data/molecules.ts';
-import { operationsOf } from '../../../symmetry/pointGroups.ts';
 import { analyseMolecule } from '../assignment.ts';
 import { orbitDrawings, orbitOf } from '../orbit.ts';
 

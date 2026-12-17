@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
 import { CHARACTER_TABLES } from '../../../data/characterTables.ts';
-import { formatCharacter, formatFunction, symbolParts } from '../characters.ts';
+import { formatCharacter, formatFunction } from '../characters.ts';
 
 test('a whole character prints whole, with a typographic minus', () => {
   expect(formatCharacter(1)).toBe('1');
@@ -49,48 +49,4 @@ test('every basis function of every table survives being set', () => {
     expect(one.startsWith('³')).toBe(false);
   }
   expect(set).toContain('2z²−x²−y²');
-});
-
-test('a Mulliken symbol splits into a letter and what is set below it', () => {
-  expect(symbolParts('A1')).toStrictEqual({
-    letter: 'A',
-    subscript: '1',
-    primes: '',
-  });
-  expect(symbolParts('T2g')).toStrictEqual({
-    letter: 'T',
-    subscript: '2g',
-    primes: '',
-  });
-  expect(symbolParts('E')).toStrictEqual({
-    letter: 'E',
-    subscript: '',
-    primes: '',
-  });
-});
-
-test('a prime stays on the line, and the rest still drops', () => {
-  expect(symbolParts('A1′')).toStrictEqual({
-    letter: 'A',
-    subscript: '1',
-    primes: '′',
-  });
-  expect(symbolParts("E''")).toStrictEqual({
-    letter: 'E',
-    subscript: '',
-    primes: "''",
-  });
-});
-
-test('a Schoenflies symbol goes through the same split', () => {
-  expect(symbolParts('C2v')).toStrictEqual({
-    letter: 'C',
-    subscript: '2v',
-    primes: '',
-  });
-  expect(symbolParts('D∞h')).toStrictEqual({
-    letter: 'D',
-    subscript: '∞h',
-    primes: '',
-  });
 });

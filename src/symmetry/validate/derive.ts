@@ -7,17 +7,23 @@
  * they call the same function.
  */
 
+import type { PointOperation } from 'react-cheminfo/point-groups';
+import {
+  centreAtoms,
+  detectPointGroup,
+  isLinear,
+  operationsOf,
+  pointGroupById,
+  pointGroupBySlug,
+} from 'react-cheminfo/point-groups';
+
 import { characterTableOf } from '../../data/characterTables.ts';
 import type { CountableQuantity } from '../../data/exercises/types.ts';
 import type { ObjectRef } from '../../data/glossary/types.ts';
 import { splitObjectRef } from '../../data/glossary/types.ts';
 import { moleculeById } from '../../data/molecules.ts';
 import { WALLPAPER_GROUPS } from '../../data/planeGroups.ts';
-import { pointGroupById, pointGroupBySlug } from '../../data/pointGroups.ts';
 import { centringTranslations } from '../core/index.ts';
-import { centreAtoms, detectPointGroup, isLinear } from '../detect.ts';
-import type { PointOperation } from '../operations.ts';
-import { operationsOf } from '../pointGroups.ts';
 import {
   spaceGroup,
   spaceGroupOperations,

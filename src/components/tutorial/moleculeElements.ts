@@ -9,9 +9,8 @@
  */
 
 import type { Point3, SymmetryDrawing, Vec3 } from 'react-cheminfo/crystal3d';
-
-import type { PointOperation } from '../../symmetry/operations.ts';
-import { canonicalSense } from '../../symmetry/operations.ts';
+import type { PointOperation } from 'react-cheminfo/point-groups';
+import { canonicalSense } from 'react-cheminfo/point-groups';
 
 /** Which kinds of element to draw, and how big. */
 export interface MoleculeElementOptions {

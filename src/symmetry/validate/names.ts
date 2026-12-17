@@ -6,12 +6,15 @@
  * so an exercise that names one needs a name the group cannot repeat.
  */
 
+import type { PointOperation } from 'react-cheminfo/point-groups';
+import {
+  POINT_GROUPS,
+  operationDisplayNames,
+  operationsOf,
+} from 'react-cheminfo/point-groups';
+
 import { FRIEZE_GROUPS } from '../../data/friezeGroups.ts';
 import { WALLPAPER_GROUPS } from '../../data/planeGroups.ts';
-import { POINT_GROUPS } from '../../data/pointGroups.ts';
-import type { PointOperation } from '../operations.ts';
-import { operationDisplayNames } from '../point/naming.ts';
-import { operationsOf } from '../pointGroups.ts';
 
 /** Subscripts and the other spellings a student types, folded to ASCII. */
 const FOLDED: ReadonlyMap<string, string> = new Map([

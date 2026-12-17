@@ -11,6 +11,7 @@
 import type { ShareParamValues } from 'react-cheminfo/core';
 import {
   EXAMPLE_PARAM,
+  MAX_LINK_TOKEN,
   enumParam,
   integerParam,
   numberParam,
@@ -35,6 +36,7 @@ import {
   SPACE_GROUP_RANGE,
   SUPERCELL_RANGE,
   TILES_RANGE,
+  TOLERANCE_RANGE,
 } from '../state/ranges.ts';
 import {
   DEFAULT_MASK_RADIUS,
@@ -61,6 +63,18 @@ export const SHARE_PARAMS = {
    * at 27 characters, so a shorter cut would drop a link on the floor.
    */
   operation: stringParam({ maxLength: 32 }),
+  /**
+   * A molecule carried whole, as the 3D viewers of the family pack it: its XYZ
+   * text, compressed. Cut at the longest token a link is ever written with.
+   */
+  xyz: stringParam({ maxLength: MAX_LINK_TOKEN }),
+  /** How closely the molecule workbench reads the structure, in ångström. */
+  tolerance: numberParam({
+    min: TOLERANCE_RANGE.minimum,
+    max: TOLERANCE_RANGE.maximum,
+    default: TOLERANCE_RANGE.initial,
+    decimals: 2,
+  }),
   /** Which space group the crystal workbench is building, 1 to 230. */
   spaceGroup: integerParam({
     min: SPACE_GROUP_RANGE.minimum,

@@ -17,8 +17,7 @@
 
 import type { PageContent, RouteMeta } from 'react-cheminfo/core';
 import { routeItem } from 'react-cheminfo/core';
-
-import { pointGroupBySlug } from '../data/pointGroups.ts';
+import { pointGroupBySlug } from 'react-cheminfo/point-groups';
 
 import { pointGroupContent } from './pointGroupContent.ts';
 import { spaceGroupContent } from './spaceGroupContent.ts';

@@ -6,13 +6,13 @@
  * changed by hand in `src/data/exercises/` therefore fails the build.
  */
 
-import { expect } from 'vitest';
-
 import {
   composeOperations,
   indexOfOperation,
-} from '../../symmetry/operations.ts';
-import { operationsOf } from '../../symmetry/pointGroups.ts';
+  operationsOf,
+} from 'react-cheminfo/point-groups';
+import { expect } from 'vitest';
+
 import {
   canonicalPlaneGroup,
   canonicalSchoenflies,

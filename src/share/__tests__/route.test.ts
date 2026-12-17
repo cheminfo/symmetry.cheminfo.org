@@ -1,3 +1,4 @@
+import { packLinkValue } from 'react-cheminfo/core';
 import { DEFAULT_MOLECULE_3D_SETTINGS } from 'react-cheminfo/molecule3d';
 import { beforeEach, expect, test, vi } from 'vitest';
 
@@ -64,6 +65,31 @@ test('what each workbench is showing survives parse, apply and parse', () => {
   expect(open('/plane?planeGroup=p4g&motif=comma&tiles=6')).toBe(
     '/plane?planeGroup=p4g&motif=comma&tiles=6',
   );
+});
+
+test('the tolerance a molecule is read at travels with its link', () => {
+  expect(open('/?molecule=ammonia&tolerance=0.25')).toBe(
+    '/?molecule=ammonia&tolerance=0.25',
+  );
+  expect(state.view.molecules.tolerance.value).toBe(0.25);
+  expect(open('/?tolerance=9')).toBe('/?tolerance=0.5');
+  expect(open('/?tolerance=0.123')).toBe('/?tolerance=0.12');
+  // A link that names none reads at the site's own.
+  expect(open('/?molecule=ammonia')).toBe('/?molecule=ammonia');
+  expect(state.view.molecules.tolerance.value).toBe(0.1);
+});
+
+test('a molecule a link carries whole takes the place of a library one', async () => {
+  const token = await packLinkValue(
+    '3\nwater\nO 0 0 0.117\nH 0 0.757 -0.469\nH 0 -0.757 -0.469',
+  );
+  expect(open(`/?molecule=ammonia&xyz=${token}&operation=C2`)).toBe(
+    `/?xyz=${token}&operation=C2`,
+  );
+  expect(state.view.molecules.operation.value).toBe('C2');
+  // Picking one of the library's own drops it.
+  expect(open('/?molecule=ammonia')).toBe('/?molecule=ammonia');
+  expect(state.view.molecules.xyz.value).toBeNull();
 });
 
 test('an entry in the path survives it too', () => {

@@ -9,9 +9,9 @@
  */
 
 import type { SpaceGroupSetting } from 'react-cheminfo/crystal';
+import type { PointGroup } from 'react-cheminfo/point-groups';
+import { crystallographicPointGroups } from 'react-cheminfo/point-groups';
 
-import type { PointGroup } from '../../data/pointGroups.ts';
-import { crystallographicPointGroups } from '../../data/pointGroups.ts';
 import { count } from '../../seo/describe.ts';
 import type { SymmetryElement } from '../../symmetry/core/index.ts';
 import { symmetryElements } from '../../symmetry/core/index.ts';

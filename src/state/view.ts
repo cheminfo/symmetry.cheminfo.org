@@ -7,7 +7,7 @@
  * `preferences` because it is the student's work, not a transient mode.
  */
 
-import { signal } from '@preact/signals-react';
+import { batch, signal } from '@preact/signals-react';
 import { clampSplit } from 'react-cheminfo/core';
 import type { CrystalBonds, CrystalPacking } from 'react-cheminfo/crystal3d';
 
@@ -18,7 +18,9 @@ import {
   SPACE_GROUP_RANGE,
   SUPERCELL_RANGE,
   TILES_RANGE,
+  TOLERANCE_RANGE,
   clampToRange,
+  clampTolerance,
 } from './ranges.ts';
 import { reciprocalView } from './reciprocal.ts';
 import type { TabId } from './tabs.ts';
@@ -67,6 +69,13 @@ export const view = {
     moleculeId: signal<string | null>(null),
     /** Label of the operation being animated, e.g. `C3^2`, or `null`. */
     operation: signal<string | null>(null),
+    /**
+     * The molecule a link carries whole, as `?xyz=` packs it, or `null` while
+     * a library molecule is on screen. What it unpacks to is `data.molecule`.
+     */
+    xyz: signal<string | null>(null),
+    /** How closely the structure is read, in ångström. */
+    tolerance: signal(TOLERANCE_RANGE.initial),
   },
   crystals: {
     /** International Tables number, 1 to 230. */
@@ -184,11 +193,24 @@ export function focusCrystalElement(key: string | null): void {
  * @param id - Library molecule id, or `null` for an empty workbench.
  */
 export function selectMolecule(id: string | null): void {
-  if (view.molecules.moleculeId.value === id) return;
-  view.molecules.moleculeId.value = id;
-  // Another molecule has other operations, and an animation left running on a
-  // label the new structure does not have would move nothing at all.
-  view.molecules.operation.value = null;
+  const { moleculeId, operation, xyz } = view.molecules;
+  if (moleculeId.value === id && xyz.value === null) return;
+  batch(() => {
+    moleculeId.value = id;
+    // A library molecule takes the place of the one a link carried.
+    xyz.value = null;
+    // Another molecule has other operations, and an animation left running on
+    // a label the new structure does not have would move nothing at all.
+    operation.value = null;
+  });
+}
+
+/**
+ * Read the molecule at another tolerance.
+ * @param tolerance - In ångström, brought inside the range and to a hundredth.
+ */
+export function setMoleculeTolerance(tolerance: number): void {
+  view.molecules.tolerance.value = clampTolerance(tolerance);
 }
 
 /**

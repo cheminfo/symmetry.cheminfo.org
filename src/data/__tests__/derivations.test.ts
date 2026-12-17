@@ -6,6 +6,7 @@
  * happens to ask about.
  */
 
+import { finitePointGroups } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
 import {
@@ -20,7 +21,6 @@ import {
 } from '../../symmetry/validate.ts';
 import { exerciseById } from '../exercises/index.ts';
 import type { Exercise } from '../exercises/types.ts';
-import { finitePointGroups } from '../pointGroups.ts';
 
 // This sweeps all 51 finite groups; on a loaded machine it runs past the 5 s
 // default.

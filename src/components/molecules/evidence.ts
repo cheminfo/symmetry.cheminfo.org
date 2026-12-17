@@ -10,14 +10,16 @@
  */
 
 import { sameAxis } from 'react-cheminfo/crystal3d';
-
+import type {
+  AxisFinding,
+  SymmetryInventory,
+} from 'react-cheminfo/point-groups';
 import {
   countAxes,
   highestOrder,
   perpendicularTwofolds,
   verticalPlanes,
-} from '../../symmetry/detect/counts.ts';
-import type { AxisFinding, SymmetryInventory } from '../../symmetry/detect.ts';
+} from 'react-cheminfo/point-groups';
 
 const SUBSCRIPTS = '₀₁₂₃₄₅₆₇₈₉';
 

@@ -8,21 +8,8 @@
 
 import { typesetMinus } from 'react-cheminfo/core';
 
-/** A symbol split for typesetting: `B1g` is B, then 1g below. */
-export interface SymbolParts {
-  /** `A`, `B`, `E`, `T`, `G`, `H`. */
-  readonly letter: string;
-  /** What is set below: `1g`, `u`, `2`, or nothing. */
-  readonly subscript: string;
-  /** The primes that stay on the line: `′`, `″`. */
-  readonly primes: string;
-}
-
 /** How far a character may be from a whole number and still print as one. */
 const WHOLE = 1e-6;
-
-/** The marks that stay on the line rather than dropping to the subscript. */
-const PRIME_MARKS = new Set(['′', '″', "'"]);
 
 /** The exponents a basis function is ever written with. */
 const POWERS = new Map([
@@ -75,27 +62,4 @@ export function formatFunction(text: string): string {
     previous = character;
   }
   return out;
-}
-
-/**
- * A Mulliken or Schoenflies symbol, split into what is set where. Both are
- * written the same way — one capital, then everything else below it — so
- * `A1′`, `T2g` and `D3h` all go through this.
- *
- * @param symbol - `A1`, `B1g`, `Eu`, `T2g`, `A1′`, `C2v`, `D∞h`.
- * @returns The letter, its subscript and any primes.
- */
-export function symbolParts(symbol: string): SymbolParts {
-  const letter = symbol.slice(0, 1);
-  const rest = symbol.slice(1);
-  let subscript = '';
-  let primes = '';
-  for (const character of rest) {
-    if (PRIME_MARKS.has(character)) {
-      primes += character;
-      continue;
-    }
-    subscript += character;
-  }
-  return { letter, subscript, primes };
 }

@@ -1,8 +1,8 @@
+import { POINT_GROUPS } from 'react-cheminfo/point-groups';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 
 import { moleculeById } from '../../../data/molecules.ts';
-import { POINT_GROUPS } from '../../../data/pointGroups.ts';
 import { setDisplayFlag } from '../../../state/index.ts';
 import {
   characterTableOf,

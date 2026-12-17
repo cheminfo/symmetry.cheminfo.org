@@ -1,12 +1,10 @@
+import type { ElementLayers } from 'react-cheminfo/point-groups';
+import { DEFAULT_TOLERANCE } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
 import { MOLECULES, moleculeById } from '../../../data/molecules.ts';
 import type { MoleculeAnalysis } from '../assignment.ts';
-import {
-  DEFAULT_TOLERANCE,
-  analyseMolecule,
-  flowSteps,
-} from '../assignment.ts';
+import { analyseMolecule, flowSteps } from '../assignment.ts';
 
 function read(id: string): MoleculeAnalysis {
   const entry = moleculeById(id);
@@ -126,3 +124,24 @@ test('a walk with no principal axis still answers every question it asks', () =>
     'There is no principal axis to measure against.',
   );
 });
+
+test('every drawing of every molecule has an id of its own', () => {
+  let checked = 0;
+  for (const entry of MOLECULES) {
+    const all = drawings(analyseMolecule(entry).layers);
+    const ids = new Set(all.map((one) => one.id));
+    expect(ids.size).toBe(all.length);
+    checked++;
+  }
+  expect(checked).toBe(56);
+});
+
+/** Every drawing of every layer, in the order the scene receives them. */
+function drawings(layers: ElementLayers) {
+  return [
+    ...layers.axes,
+    ...layers.mirrors,
+    ...layers.inversion,
+    ...layers.improper,
+  ];
+}

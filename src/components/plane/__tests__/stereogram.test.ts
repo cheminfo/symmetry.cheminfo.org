@@ -1,7 +1,6 @@
+import { finitePointGroups, operationsOf } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
-import { finitePointGroups } from '../../../data/pointGroups.ts';
-import { operationsOf } from '../../../symmetry/pointGroups.ts';
 import type { Stereogram } from '../stereogram.ts';
 import { stereogramOf } from '../stereogram.ts';
 import {

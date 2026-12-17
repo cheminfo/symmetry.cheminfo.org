@@ -10,9 +10,9 @@
  */
 
 import type { ReactElement, ReactNode } from 'react';
+import type { PointGroup } from 'react-cheminfo/point-groups';
+import { pointGroupBySlug } from 'react-cheminfo/point-groups';
 
-import type { PointGroup } from '../../data/pointGroups.ts';
-import { pointGroupBySlug } from '../../data/pointGroups.ts';
 import type { CharacterTable as Table } from '../../symmetry/characterTables.ts';
 import { displayRows, groupOrderOf } from '../../symmetry/characterTables.ts';
 

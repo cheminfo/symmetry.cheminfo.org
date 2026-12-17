@@ -9,15 +9,17 @@
  */
 
 import { plainProse } from 'react-cheminfo/core';
+import type { PointGroup } from 'react-cheminfo/point-groups';
+import {
+  operationDisplayNames,
+  operationsOf,
+  pointGroupBySlug,
+} from 'react-cheminfo/point-groups';
 
 import { characterTableOf } from '../../data/characterTables.ts';
 import type { MoleculeEntry } from '../../data/molecules.ts';
 import { moleculesOfGroup } from '../../data/molecules.ts';
-import type { PointGroup } from '../../data/pointGroups.ts';
-import { pointGroupBySlug } from '../../data/pointGroups.ts';
 import { count } from '../../seo/describe.ts';
-import { operationDisplayNames } from '../../symmetry/point/naming.ts';
-import { operationsOf } from '../../symmetry/pointGroups.ts';
 
 import { factsOf, subtitleOf } from './pointGroupFacts.ts';
 import type {

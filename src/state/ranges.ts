@@ -7,6 +7,9 @@
  * the page never comes back.
  */
 
+import { MOLECULE_3D_RANGES } from 'react-cheminfo/molecule3d';
+import { DEFAULT_TOLERANCE } from 'react-cheminfo/point-groups';
+
 /** One bound, as both the share codec and the state action read it. */
 export interface NumberRange {
   minimum: number;
@@ -45,6 +48,37 @@ export const SUPERCELL_RANGE: NumberRange = {
 
 /** How many cells the plane workbench repeats along each direction. */
 export const TILES_RANGE: NumberRange = { minimum: 1, maximum: 10, initial: 4 };
+
+/**
+ * How closely the molecule workbench reads a structure, in ångström: the span
+ * the family's 3D viewer reads a group at, so any tolerance its link carries
+ * is one this page reads at too.
+ */
+export const TOLERANCE_RANGE: NumberRange = {
+  minimum: MOLECULE_3D_RANGES.symmetryTolerance.minimum,
+  maximum: MOLECULE_3D_RANGES.symmetryTolerance.maximum,
+  initial: DEFAULT_TOLERANCE,
+};
+
+/** The step of the tolerance slider, which is also what a value is rounded to. */
+export const TOLERANCE_STEP = MOLECULE_3D_RANGES.symmetryTolerance.step;
+
+/**
+ * Bring a tolerance inside {@link TOLERANCE_RANGE}, on its step.
+ * @param value - The tolerance asked for, in ångström.
+ * @returns The nearest one the workbench reads at.
+ */
+export function clampTolerance(value: number): number {
+  if (!Number.isFinite(value)) return TOLERANCE_RANGE.initial;
+  const bounded = Math.min(
+    TOLERANCE_RANGE.maximum,
+    Math.max(TOLERANCE_RANGE.minimum, value),
+  );
+  // Divided rather than multiplied by the step, so 0.07 is 0.07 and not
+  // 0.07000000000000001.
+  const steps = Math.round(1 / TOLERANCE_STEP);
+  return Math.round(bounded * steps) / steps;
+}
 
 /**
  * Bring a number inside a range, rounding it to a whole one.

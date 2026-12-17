@@ -6,10 +6,12 @@
  * look: ethane at 58° is D₃ at a hundredth of an ångström and D₃d at a tenth.
  */
 
-import { Callout, Tag } from '@blueprintjs/core';
+import { Callout, Slider, Tag } from '@blueprintjs/core';
 import type { ReactElement } from 'react';
 import { InlineText } from 'react-cheminfo/ui';
 import { MF } from 'react-mf';
+
+import { TOLERANCE_RANGE, TOLERANCE_STEP } from '../../state/ranges.ts';
 
 import { SymbolText } from './SymbolText.tsx';
 import type { MoleculeAnalysis } from './assignment.ts';
@@ -19,6 +21,12 @@ import './molecules.css';
 /** Props of {@link GroupSummary}. */
 export interface GroupSummaryProps {
   readonly analysis: MoleculeAnalysis;
+  /**
+   * Called with each tolerance the slider passes over; without it the
+   * tolerance is only stated.
+   * @default undefined
+   */
+  readonly onTolerance?: (tolerance: number) => void;
 }
 
 /**
@@ -27,7 +35,7 @@ export interface GroupSummaryProps {
  * @returns The group, its order, and the facts that follow from it.
  */
 export function GroupSummary(props: GroupSummaryProps): ReactElement {
-  const { analysis } = props;
+  const { analysis, onTolerance } = props;
   const { detection, entry, group, walkGroup } = analysis;
   const symbol = group?.schoenflies ?? detection.group;
 
@@ -55,6 +63,20 @@ export function GroupSummary(props: GroupSummaryProps): ReactElement {
         )}
         <Tag minimal>{`Read at ${detection.tolerance} Å`}</Tag>
       </div>
+      {onTolerance !== undefined && (
+        <div className="mol-tolerance no-print">
+          <span aria-hidden="true">Tolerance</span>
+          <Slider
+            min={TOLERANCE_RANGE.minimum}
+            max={TOLERANCE_RANGE.maximum}
+            stepSize={TOLERANCE_STEP}
+            value={detection.tolerance}
+            labelRenderer={false}
+            handleHtmlProps={{ 'aria-label': 'Tolerance, in ångström' }}
+            onChange={onTolerance}
+          />
+        </div>
+      )}
       {!detection.closed && (
         <Callout intent="warning" compact title="Only nearly symmetric">
           At {detection.tolerance} Å some of these operations do not quite map

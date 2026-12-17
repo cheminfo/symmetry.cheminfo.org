@@ -4,7 +4,8 @@
  * otherwise pass the 250-line limit.
  */
 
-import type { PointGroup } from '../../data/pointGroups.ts';
+import type { PointGroup } from 'react-cheminfo/point-groups';
+
 import { count } from '../../seo/describe.ts';
 
 import type { EntryFact } from './types.ts';

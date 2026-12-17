@@ -18,6 +18,7 @@ import { ViewerPanel } from '../viewer/index.ts';
 
 import { LayerChips } from './LayerChips.tsx';
 import type { MoleculeAnalysis } from './assignment.ts';
+import { LINKED_MOLECULE_ID } from './linkedMolecule.ts';
 
 import './molecules.css';
 
@@ -77,7 +78,7 @@ export function MoleculeView(props: MoleculeViewProps): ReactElement {
             onClick={() => {
               downloadText(
                 toXyzText(atoms, `${entry.name} — ${entry.formula}`),
-                `${sanitizeFileName(entry.id)}.xyz`,
+                `${sanitizeFileName(entry.id === LINKED_MOLECULE_ID ? entry.name : entry.id)}.xyz`,
                 'chemical/x-xyz',
               );
             }}

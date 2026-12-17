@@ -9,9 +9,9 @@
  * point of the opposite hand.
  */
 
+import type { Vec3 } from 'react-cheminfo/crystal3d';
 import { matrixDeterminant } from 'react-cheminfo/crystal3d';
-
-import type { PointOperation, Vec3 } from '../../symmetry/operations.ts';
+import type { PointOperation } from 'react-cheminfo/point-groups';
 
 import { rotationGlyphPath } from './glyphs.ts';
 import type { StereogramMirror } from './stereographic.ts';

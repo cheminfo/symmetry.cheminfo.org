@@ -7,7 +7,7 @@
  * switches at the equator.
  */
 
-import type { Vec3 } from '../../symmetry/operations.ts';
+import type { Vec3 } from 'react-cheminfo/crystal3d';
 
 import { circlePath } from './glyphs.ts';
 import { round } from './precision.ts';

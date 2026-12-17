@@ -9,8 +9,7 @@
  */
 
 import type { ReactElement } from 'react';
-
-import { operationLabelParts } from './operationNames.ts';
+import { operationLabelParts } from 'react-cheminfo/point-groups';
 
 /** Props of {@link OperationLabel}. */
 export interface OperationLabelProps {

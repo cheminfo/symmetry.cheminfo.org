@@ -22,9 +22,7 @@ import { structureById } from '../data/structures/index.ts';
 import type { DisplayFlagKey } from '../state/index.ts';
 import {
   DISPLAY_FLAGS,
-  animateOperation,
   isCatalogueTab,
-  selectMolecule,
   selectMotif,
   selectPlaneGroup,
   selectSetting,
@@ -51,6 +49,7 @@ import type { TabId } from '../state/tabs.ts';
 import type { Route } from '../utils/router.ts';
 
 import { FLAGS, FLAGS_PARAM } from './flags.ts';
+import { applyMolecules, writeMolecules } from './moleculeParams.ts';
 import type { ShareParamSet } from './params.ts';
 import { SHARE_PARAMS } from './params.ts';
 import { isSharePartId } from './parts.ts';
@@ -122,10 +121,7 @@ export function applyRoute(route: Route): void {
 function applyPage(route: Route, params: ShareParamSet): void {
   const { tab, id, query } = route;
   if (tab === 'molecules') {
-    // The molecule first: changing it drops the operation being animated,
-    // which would otherwise wipe the one the link asked for.
-    selectMolecule(params.molecule === '' ? null : params.molecule);
-    animateOperation(params.operation === '' ? null : params.operation);
+    applyMolecules(params);
     return;
   }
   if (tab === 'crystals') {
@@ -191,11 +187,6 @@ function applyFlags(value: string | undefined): void {
   for (const meta of DISPLAY_FLAGS) {
     setDisplayFlag(meta.key, flags.has(meta.key));
   }
-}
-
-function writeMolecules(query: Record<string, string>): void {
-  writeText(query, 'molecule', state.view.molecules.moleculeId.value ?? '');
-  writeText(query, 'operation', state.view.molecules.operation.value ?? '');
 }
 
 function writeCrystals(query: Record<string, string>): void {
@@ -287,8 +278,7 @@ function idOf(tab: TabId): string | null {
 }
 
 /** A setting whose value is text. */
-type TextParam =
-  'molecule' | 'operation' | 'structure' | 'planeGroup' | 'motif';
+type TextParam = 'structure' | 'planeGroup' | 'motif';
 
 /** A setting whose value is a whole number. */
 type NumberParam = 'spaceGroup' | 'setting' | 'supercell' | 'tiles';

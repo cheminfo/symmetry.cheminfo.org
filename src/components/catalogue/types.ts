@@ -8,6 +8,8 @@
  * unit-tested without a DOM and the rendering exists once.
  */
 
+import type { PointOperation } from 'react-cheminfo/point-groups';
+
 import type { SharePartId } from '../../share/parts.ts';
 import type { CatalogueTabId } from '../../state/index.ts';
 import type { CharacterTable } from '../../symmetry/characterTables.ts';
@@ -15,7 +17,6 @@ import type {
   CrystalOperation,
   UnitCell2D,
 } from '../../symmetry/core/index.ts';
-import type { PointOperation } from '../../symmetry/operations.ts';
 
 /** Where a link out of a catalogue goes, before it is written as an address. */
 export type CatalogueTarget =

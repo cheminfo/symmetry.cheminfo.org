@@ -8,10 +8,11 @@
  * stable enough to be an identity.
  */
 
+import { POINT_GROUPS } from 'react-cheminfo/point-groups';
+
 import { FRIEZE_GROUPS } from '../friezeGroups.ts';
 import { MOLECULES } from '../molecules.ts';
 import { WALLPAPER_GROUPS } from '../planeGroups.ts';
-import { POINT_GROUPS } from '../pointGroups.ts';
 
 /** The highest International Tables space-group number. */
 const SPACE_GROUP_COUNT = 230;

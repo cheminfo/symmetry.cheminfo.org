@@ -1,3 +1,10 @@
+import {
+  DEFAULT_TOLERANCE,
+  detectPointGroup,
+  detectWithOptions,
+  operationNames,
+  pointGroupById,
+} from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
 import type { MoleculeAtom } from '../molecules.ts';
@@ -7,7 +14,6 @@ import {
   moleculeById,
   moleculesOfGroup,
 } from '../molecules.ts';
-import { pointGroupById } from '../pointGroups.ts';
 
 test('the library holds 56 molecules with distinct ids', () => {
   expect(MOLECULES).toHaveLength(56);
@@ -128,6 +134,65 @@ test('the molecules that cannot be built exactly are listed with a reason', () =
     expect(built.has(missing.name)).toBe(false);
   }
 });
+
+test('every molecule of the library is the group its record claims', () => {
+  for (const entry of MOLECULES) {
+    const found = detect(entry.atoms, DEFAULT_TOLERANCE);
+    expect([entry.id, found.group]).toStrictEqual([entry.id, entry.pointGroup]);
+  }
+});
+
+test('and is still that group at a tolerance of a millionth of an ångström', () => {
+  for (const entry of MOLECULES) {
+    const found = detect(entry.atoms, 1e-6);
+    expect([entry.id, found.group, found.closed]).toStrictEqual([
+      entry.id,
+      entry.pointGroup,
+      true,
+    ]);
+  }
+});
+
+test('every molecule of the library names its operations uniquely', () => {
+  let checked = 0;
+  for (const entry of MOLECULES) {
+    const positions = entry.atoms.map((atom) => atom.position);
+    const elements = entry.atoms.map((atom) => atom.element);
+    const names = operationNames(
+      detectPointGroup(positions, elements).operations,
+    );
+    expect(new Set(names).size).toBe(names.length);
+    checked++;
+  }
+  expect(checked).toBe(56);
+});
+
+test('and never by a Cartesian vector, which is what the 3D labels print', () => {
+  // The buttons of the operations panel and the labels drawn in the scene are
+  // this list, so a vector such as `σv(⊥[0.866 0.5 0])` would print on both.
+  const wrong: string[] = [];
+  for (const entry of MOLECULES) {
+    const positions = entry.atoms.map((atom) => atom.position);
+    const elements = entry.atoms.map((atom) => atom.element);
+    for (const name of operationNames(
+      detectPointGroup(positions, elements).operations,
+    )) {
+      if (name.includes('[') || /\d\.\d/.test(name)) {
+        wrong.push(`${entry.id} ${name}`);
+      }
+    }
+  }
+  expect(wrong).toStrictEqual([]);
+});
+
+/** The detector, on a list of atoms. */
+function detect(atoms: readonly MoleculeAtom[], tolerance: number) {
+  return detectWithOptions(
+    atoms.map((atom) => atom.position),
+    atoms.map((atom) => atom.element),
+    { tolerance },
+  );
+}
 
 /** The atoms of a library molecule. */
 function atoms(id: string): readonly MoleculeAtom[] {

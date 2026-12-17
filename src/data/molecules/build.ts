@@ -9,9 +9,8 @@ import {
   subtractVectors,
   vectorDistance,
 } from 'react-cheminfo/crystal3d';
-
-import type { PointOperation } from '../../symmetry/operations.ts';
-import { operationsOf } from '../../symmetry/pointGroups.ts';
+import type { PointOperation } from 'react-cheminfo/point-groups';
+import { operationsOf } from 'react-cheminfo/point-groups';
 
 const DEGREE = Math.PI / 180;
 

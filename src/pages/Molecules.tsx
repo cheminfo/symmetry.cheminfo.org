@@ -4,9 +4,11 @@
  * Three panes: the library, the structure with its symmetry drawn on it, and
  * the reading — the group, the six questions that arrive at it, the operations
  * by class, and the character table. A visitor who typed the address came for
- * the tool, so it opens on a molecule with its elements already drawn.
+ * the tool, so it opens on a molecule with its elements already drawn; a link
+ * from another page of the family opens on the molecule it carries.
  */
 
+import { Callout } from '@blueprintjs/core';
 import { useSignals } from '@preact/signals-react/runtime';
 import type { ReactElement } from 'react';
 import { useMemo, useState } from 'react';
@@ -24,8 +26,18 @@ import { MoleculeView } from '../components/molecules/MoleculeView.tsx';
 import { OperationList } from '../components/molecules/OperationList.tsx';
 import { analyseMolecule } from '../components/molecules/assignment.ts';
 import { resolveMolecule } from '../components/molecules/library.ts';
+import {
+  linkedEntry,
+  linkedMolecule,
+} from '../components/molecules/linkedMolecule.ts';
 import { viewerOperationOf } from '../components/molecules/viewerOperation.ts';
-import { animateOperation, selectMolecule, state } from '../state/index.ts';
+import type { MoleculeEntry } from '../data/molecules.ts';
+import {
+  animateOperation,
+  selectMolecule,
+  setMoleculeTolerance,
+  state,
+} from '../state/index.ts';
 import { characterTableOf } from '../symmetry/characterTables.ts';
 
 import '../components/molecules/molecules.css';
@@ -36,8 +48,67 @@ import '../components/molecules/molecules.css';
  */
 export function Molecules(): ReactElement {
   useSignals();
-  const entry = resolveMolecule(state.view.molecules.moleculeId.value);
-  const analysis = useMemo(() => analyseMolecule(entry), [entry]);
+  const link = linkedMolecule();
+  const moleculeId = state.view.molecules.moleculeId.value;
+  const linkedName = link?.kind === 'ready' ? link.name : null;
+  const linkedText = link?.kind === 'ready' ? link.text : null;
+  const entry = useMemo(
+    () =>
+      linkedText === null
+        ? resolveMolecule(moleculeId)
+        : linkedEntry(linkedName ?? '', linkedText),
+    [moleculeId, linkedName, linkedText],
+  );
+
+  return (
+    <>
+      <PagePart part="intro">
+        <header>
+          <h1 style={headingStyle}>Point groups of molecules</h1>
+          <p style={leadStyle}>
+            Pick a molecule, answer the six questions, and watch every operation
+            of its group act on the structure.
+          </p>
+        </header>
+      </PagePart>
+      {link?.kind === 'failed' && (
+        <Callout
+          intent="danger"
+          compact
+          title="The molecule of this link was not opened"
+          style={calloutStyle}
+        >
+          {link.message} The library is open instead.
+        </Callout>
+      )}
+      {link?.kind === 'loading' ? (
+        <p className="mol-note">Reading the molecule this link carries…</p>
+      ) : (
+        // A molecule from another link is another document: its walk through
+        // the questions and its replayed operation start again.
+        <Workbench
+          key={state.view.molecules.xyz.value ?? 'library'}
+          entry={entry}
+        />
+      )}
+    </>
+  );
+}
+
+/**
+ * The three panes, for one molecule.
+ * @param props - The molecule.
+ * @param props.entry - The molecule on the workbench.
+ * @returns The library, the 3D view and the reading of the structure.
+ */
+function Workbench(props: { entry: MoleculeEntry }): ReactElement {
+  useSignals();
+  const { entry } = props;
+  const tolerance = state.view.molecules.tolerance.value;
+  const analysis = useMemo(
+    () => analyseMolecule(entry, tolerance),
+    [entry, tolerance],
+  );
   // `useIsHidden()` takes no argument and hands back the predicate.
   const isHidden = useIsHidden();
   const pickerHidden = isHidden('picker');
@@ -85,16 +156,6 @@ export function Molecules(): ReactElement {
 
   return (
     <>
-      <PagePart part="intro">
-        <header>
-          <h1 style={headingStyle}>Point groups of molecules</h1>
-          <p style={leadStyle}>
-            Pick a molecule, answer the six questions, and watch every operation
-            of its group act on the structure.
-          </p>
-        </header>
-      </PagePart>
-
       {/* A link that hides the library must not leave its column standing
           empty: the pane goes with it, and the two that are left share the
           width. */}
@@ -120,7 +181,10 @@ export function Molecules(): ReactElement {
         </div>
 
         <div className="pane pane--wide">
-          <GroupSummary analysis={analysis} />
+          <GroupSummary
+            analysis={analysis}
+            onTolerance={setMoleculeTolerance}
+          />
           <PagePart part="flowchart">
             <div className="mol-panel__title">How it is assigned</div>
             <FlowchartPanel
@@ -161,3 +225,5 @@ const leadStyle = {
   color: 'var(--text-muted)',
   fontSize: '0.875rem',
 } as const;
+
+const calloutStyle = { marginBottom: 10 } as const;

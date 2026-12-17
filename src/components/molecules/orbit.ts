@@ -14,8 +14,7 @@ import {
   scaleVector,
   vectorDistance,
 } from 'react-cheminfo/crystal3d';
-
-import type { PointOperation } from '../../symmetry/operations.ts';
+import type { PointOperation } from 'react-cheminfo/point-groups';
 
 /*
  * The probe and its images are subject matter, not chrome: they are a quantity

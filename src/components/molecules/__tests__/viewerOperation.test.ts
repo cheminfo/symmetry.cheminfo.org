@@ -1,8 +1,7 @@
+import { detectPointGroup, operationsOf } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
 import { MOLECULES } from '../../../data/molecules.ts';
-import { detectPointGroup } from '../../../symmetry/detect.ts';
-import { operationsOf } from '../../../symmetry/pointGroups.ts';
 import { operationDescription, viewerOperationOf } from '../viewerOperation.ts';
 
 /** The operation of a catalogue group with this name, in the standard frame. */

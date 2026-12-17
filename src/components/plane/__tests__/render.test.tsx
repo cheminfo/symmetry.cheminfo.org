@@ -1,3 +1,4 @@
+import { operationsOf } from 'react-cheminfo/point-groups';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 
@@ -6,7 +7,6 @@ import {
   wallpaperById,
   wallpaperOperations,
 } from '../../../symmetry/planeGroups.ts';
-import { operationsOf } from '../../../symmetry/pointGroups.ts';
 import { ElementDiagram } from '../ElementDiagram.tsx';
 import { PatternSvg } from '../PatternSvg.tsx';
 import { Stereogram } from '../Stereogram.tsx';

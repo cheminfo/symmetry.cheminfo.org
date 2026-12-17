@@ -6,10 +6,11 @@
  * is itself a tour from C₁ to I_h.
  */
 
+import type { PointGroup } from 'react-cheminfo/point-groups';
+import { POINT_GROUPS } from 'react-cheminfo/point-groups';
+
 import type { MoleculeEntry } from '../../data/molecules.ts';
 import { MOLECULES, moleculeById } from '../../data/molecules.ts';
-import type { PointGroup } from '../../data/pointGroups.ts';
-import { POINT_GROUPS } from '../../data/pointGroups.ts';
 
 /**
  * What `/` opens on.

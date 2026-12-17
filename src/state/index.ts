@@ -105,6 +105,7 @@ export {
   setCatalogueItem,
   setEmbedded,
   setHiddenParts,
+  setMoleculeTolerance,
   setSupercell,
   setTiles,
   setTutorialSplit,

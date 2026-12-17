@@ -6,10 +6,11 @@
  * cannot quote a number the tool would contradict.
  */
 
+import { POINT_GROUPS } from 'react-cheminfo/point-groups';
+
 import { SPACE_GROUP_SETTINGS } from '../../symmetry/spaceGroups.ts';
 import { FRIEZE_GROUPS } from '../friezeGroups.ts';
 import { WALLPAPER_GROUPS } from '../planeGroups.ts';
-import { POINT_GROUPS } from '../pointGroups.ts';
 
 import type { SymmetrySection } from './types.ts';
 import { row } from './types.ts';

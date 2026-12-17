@@ -9,12 +9,12 @@
 
 import { Callout } from '@blueprintjs/core';
 import type { ReactElement } from 'react';
-
 import {
   composeOperations,
   indexOfOperation,
-} from '../../symmetry/operations.ts';
-import { operationsOf } from '../../symmetry/pointGroups.ts';
+  operationsOf,
+} from 'react-cheminfo/point-groups';
+
 import { groupOperationNames } from '../../symmetry/validate.ts';
 
 /** What {@link GroupProductTable} needs. */

@@ -1,8 +1,8 @@
+import type { PointOperation } from 'react-cheminfo/point-groups';
+import { detectPointGroup } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
 import { moleculeById } from '../../../data/molecules.ts';
-import { detectPointGroup } from '../../../symmetry/detect.ts';
-import type { PointOperation } from '../../../symmetry/operations.ts';
 import { moleculeElements, structureRadius } from '../moleculeElements.ts';
 
 /** The operations of a library molecule, in its own frame. */

@@ -13,9 +13,11 @@
  * orientation, and their axes are where the molecule puts them.
  */
 
-import type { PointOperation } from '../../symmetry/operations.ts';
-import { operationSituation } from '../../symmetry/point/labels.ts';
-import { conjugacyClasses } from '../../symmetry/pointGroups.ts';
+import type { PointOperation } from 'react-cheminfo/point-groups';
+import {
+  conjugacyClasses,
+  operationSituation,
+} from 'react-cheminfo/point-groups';
 
 /** One operation, with the name a link addresses it by. */
 export interface ClassMember {

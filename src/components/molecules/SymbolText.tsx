@@ -7,8 +7,7 @@
  */
 
 import type { ReactElement } from 'react';
-
-import { symbolParts } from './characters.ts';
+import { symbolParts } from 'react-cheminfo/point-groups';
 
 /** Props of {@link SymbolText}. */
 export interface SymbolTextProps {

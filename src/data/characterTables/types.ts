@@ -1,4 +1,4 @@
-import { pointGroupById } from '../pointGroups.ts';
+import { pointGroupById } from 'react-cheminfo/point-groups';
 
 /** A complex character, for the groups whose `E` is a conjugate pair. */
 export interface Complex {

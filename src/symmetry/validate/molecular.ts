@@ -7,6 +7,11 @@
 
 import type { TestCaseResult, ValidationResult } from 'react-cheminfo/core';
 import { failedValidation, finishValidation } from 'react-cheminfo/core';
+import {
+  composeOperations,
+  indexOfOperation,
+  operationsOf,
+} from 'react-cheminfo/point-groups';
 
 import type {
   AssignPointGroupExercise,
@@ -15,8 +20,6 @@ import type {
   SelectExercise,
 } from '../../data/exercises/types.ts';
 import { splitObjectRef } from '../../data/glossary/types.ts';
-import { composeOperations, indexOfOperation } from '../operations.ts';
-import { operationsOf } from '../pointGroups.ts';
 import { isSystematicallyAbsent, spaceGroup } from '../spaceGroups.ts';
 
 import {

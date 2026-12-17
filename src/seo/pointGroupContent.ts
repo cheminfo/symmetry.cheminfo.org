@@ -13,9 +13,9 @@
 
 import type { PageContent, PageTable } from 'react-cheminfo/core';
 import { plainProse } from 'react-cheminfo/core';
+import type { PointGroup } from 'react-cheminfo/point-groups';
 
 import { moleculesOfGroup } from '../data/molecules.ts';
-import type { PointGroup } from '../data/pointGroups.ts';
 
 import { count } from './describe.ts';
 

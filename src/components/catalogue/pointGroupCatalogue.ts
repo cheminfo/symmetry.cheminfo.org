@@ -7,9 +7,10 @@
  * reads in the order the assignment is made rather than alphabetically.
  */
 
+import type { PointGroup, PointGroupFamily } from 'react-cheminfo/point-groups';
+import { POINT_GROUPS } from 'react-cheminfo/point-groups';
+
 import { moleculesOfGroup } from '../../data/molecules.ts';
-import type { PointGroup, PointGroupFamily } from '../../data/pointGroups.ts';
-import { POINT_GROUPS } from '../../data/pointGroups.ts';
 import { count } from '../../seo/describe.ts';
 
 import { pointGroupEntry } from './pointGroupEntry.ts';

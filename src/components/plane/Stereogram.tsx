@@ -1,6 +1,5 @@
 import { useId, useMemo } from 'react';
-
-import type { PointOperation } from '../../symmetry/operations.ts';
+import type { PointOperation } from 'react-cheminfo/point-groups';
 
 import { commaPath } from './glyphs.ts';
 import { stereogramOf } from './stereogram.ts';

@@ -9,10 +9,10 @@
 
 import { Callout } from '@blueprintjs/core';
 import type { ReactElement } from 'react';
+import { pointGroupById } from 'react-cheminfo/point-groups';
 
 import { splitObjectRef } from '../../data/glossary/types.ts';
 import { moleculeById } from '../../data/molecules.ts';
-import { pointGroupById } from '../../data/pointGroups.ts';
 import type { TutorialPanel, TutorialStep } from '../../data/tutorial/index.ts';
 import { characterTableOf } from '../../symmetry/characterTables.ts';
 import { spaceGroup } from '../../symmetry/spaceGroups.ts';

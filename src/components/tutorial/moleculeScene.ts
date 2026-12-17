@@ -13,10 +13,10 @@ import type {
   Vec3,
   ViewerOperation,
 } from 'react-cheminfo/crystal3d';
+import type { PointOperation } from 'react-cheminfo/point-groups';
+import { centreAtoms, detectPointGroup } from 'react-cheminfo/point-groups';
 
 import { moleculeById } from '../../data/molecules.ts';
-import { centreAtoms, detectPointGroup } from '../../symmetry/detect.ts';
-import type { PointOperation } from '../../symmetry/operations.ts';
 import { operationByName } from '../../symmetry/validate.ts';
 
 import type { MoleculeElementOptions } from './moleculeElements.ts';

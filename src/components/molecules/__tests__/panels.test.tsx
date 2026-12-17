@@ -8,12 +8,12 @@
  * cannot press Yes, so the answered steps stay the e2e suite's.
  */
 
+import { POINT_GROUPS } from 'react-cheminfo/point-groups';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 
 import type { MoleculeEntry } from '../../../data/molecules.ts';
 import { MOLECULES, moleculeById } from '../../../data/molecules.ts';
-import { POINT_GROUPS } from '../../../data/pointGroups.ts';
 import { FlowchartPanel } from '../FlowchartPanel.tsx';
 import { MoleculePicker } from '../MoleculePicker.tsx';
 import { moleculeFlow } from '../assignment.ts';

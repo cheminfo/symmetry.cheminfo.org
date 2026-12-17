@@ -11,11 +11,11 @@
 
 import type { RouteMeta } from 'react-cheminfo/core';
 import { fitDescription } from 'react-cheminfo/core';
+import type { PointGroup } from 'react-cheminfo/point-groups';
+import { POINT_GROUPS } from 'react-cheminfo/point-groups';
 
 import { characterTableOf } from '../data/characterTables.ts';
 import { moleculesOfGroup } from '../data/molecules.ts';
-import type { PointGroup } from '../data/pointGroups.ts';
-import { POINT_GROUPS } from '../data/pointGroups.ts';
 
 import { count, withArticle } from './describe.ts';
 

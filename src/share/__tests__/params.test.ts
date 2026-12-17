@@ -12,6 +12,8 @@ test('a link that says nothing leaves every setting at its default', () => {
   expect(readShareParams({})).toStrictEqual({
     molecule: '',
     operation: '',
+    xyz: '',
+    tolerance: 0.1,
     spaceGroup: 225,
     setting: 0,
     structure: '',

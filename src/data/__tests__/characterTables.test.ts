@@ -1,3 +1,4 @@
+import { POINT_GROUPS, pointGroupById } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
 import {
@@ -7,7 +8,6 @@ import {
 } from '../../symmetry/characterTables.ts';
 import type { Character, CharacterTable } from '../characterTables.ts';
 import { CHARACTER_TABLES, realPart } from '../characterTables.ts';
-import { POINT_GROUPS, pointGroupById } from '../pointGroups.ts';
 
 /**
  * The checks of `verify.mjs`, run on **every** table including the twelve whose

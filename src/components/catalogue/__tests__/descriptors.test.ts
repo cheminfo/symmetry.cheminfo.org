@@ -1,8 +1,8 @@
+import { POINT_GROUPS } from 'react-cheminfo/point-groups';
 import { expect, test } from 'vitest';
 
 import { FRIEZE_GROUPS } from '../../../data/friezeGroups.ts';
 import { WALLPAPER_GROUPS } from '../../../data/planeGroups.ts';
-import { POINT_GROUPS } from '../../../data/pointGroups.ts';
 import type { CatalogueTabId } from '../../../state/index.ts';
 import { SPACE_GROUP_COUNT } from '../../../symmetry/spaceGroups.ts';
 import { CATALOGUES, descriptorFor } from '../descriptors.ts';

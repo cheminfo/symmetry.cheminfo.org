@@ -1,17 +1,18 @@
 import type { Vec3 } from 'react-cheminfo/crystal3d';
 import { sameAxis } from 'react-cheminfo/crystal3d';
-
-import type { FlowQuestion, FlowTarget } from '../data/flowchart.ts';
-import { FLOW_START, flowQuestion } from '../data/flowchart.ts';
-
-import type { SymmetryInventory } from './detect/assign.ts';
+import type {
+  AxisFinding,
+  SymmetryInventory,
+} from 'react-cheminfo/point-groups';
 import {
   countAxes,
   groupOrder,
   perpendicularTwofolds,
   verticalPlanes,
-} from './detect/counts.ts';
-import type { AxisFinding } from './detect/inventory.ts';
+} from 'react-cheminfo/point-groups';
+
+import type { FlowQuestion, FlowTarget } from '../data/flowchart.ts';
+import { FLOW_START, flowQuestion } from '../data/flowchart.ts';
 
 /** What a walk down the tree found, and how it got there. */
 export interface FlowWalk {

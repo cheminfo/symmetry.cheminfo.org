@@ -16,33 +16,33 @@ import type {
   ViewerAtom,
 } from 'react-cheminfo/crystal3d';
 import { sameAxis } from 'react-cheminfo/crystal3d';
-
-import { flowQuestion } from '../../data/flowchart.ts';
-import type { MoleculeEntry } from '../../data/molecules.ts';
-import type { PointGroup } from '../../data/pointGroups.ts';
-import { pointGroupBySlug } from '../../data/pointGroups.ts';
 import type {
   AxisFinding,
   DetectionResult,
+  ElementLayers,
+  PointGroup,
   SymmetryInventory,
-} from '../../symmetry/detect.ts';
+} from 'react-cheminfo/point-groups';
 import {
   DEFAULT_TOLERANCE,
+  atomicExtent,
   centreAtoms,
   detectPointGroup,
   inventoryOfAtoms,
-} from '../../symmetry/detect.ts';
+  linearElements,
+  moleculeElements,
+  operationNames,
+  pointGroupBySlug,
+} from 'react-cheminfo/point-groups';
+
+import { flowQuestion } from '../../data/flowchart.ts';
+import type { MoleculeEntry } from '../../data/molecules.ts';
 import { walkFlowchart } from '../../symmetry/flowchart.ts';
 
-import type { ElementLayers } from './elements.ts';
-import { atomicExtent, linearElements, moleculeElements } from './elements.ts';
 import { questionEvidence } from './evidence.ts';
 import type { OperationClass } from './operationClasses.ts';
 import { operationClasses } from './operationClasses.ts';
-import { operationNames } from './operationNames.ts';
 import { orbitDrawings } from './orbit.ts';
-
-export { DEFAULT_TOLERANCE } from '../../symmetry/detect.ts';
 
 /** One question of the assignment tree, answered by this molecule. */
 export interface FlowStep {
